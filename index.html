@@ -3406,8 +3406,7 @@
             </div>
             <div class="kpi-cell">
               <span class="kpi-num num" id="kpiVal3">—</span>
-              <span class="kpi-cap" id="kpiCap3">experiencia con Samplia</span>
-              <span class="kpi-delta num" id="kpiBench3" hidden></span>
+              <span class="kpi-cap" id="kpiCap3">percibe una duración alta o muy alta antes de conocer el dato de 14 horas</span>
             </div>
           </div>
 
@@ -7865,10 +7864,11 @@
       setText('heroMastheadMeta', CAMPAIGN.place);
       setText('matrixHeading', n ? `Cada cuadrado = 10 encuestas (${fmt(n)} encuestados en total)` : 'Cada cuadrado = 10 encuestas');
 
-      /* KPI: encuestados, aroma y compradores potenciales. */
+      /* KPI: encuestados, aroma, compradores potenciales y duración percibida. */
       const ok = STORE.state === 'ok' && n > 0;
       const aa = ok ? analyze('aroma', rows) : null;
       const cp = ok ? cpStats(rows) : null;
+      const du = ok ? analyze('dur', rows) : null;
       const kpis = [
         { v: ok ? fmt(n) : '—', c: ok ? `encuestados${isFiltered() ? ` (de ${fmt(STORE.rows.length)} en total)` : ''}` : 'encuestados' },
         aa && aa.base
@@ -7877,7 +7877,9 @@
         cp
           ? { v: pf(cp.topPct), c: `compradores potenciales: «Sí, lo compraré» (${fmt(cp.top)} de ${fmt(cp.base)})`, b: benchTxt(cp.topPct, BENCH.buyYes, 'pct') }
           : { v: '—', c: 'compradores potenciales' },
-        { v: '—', c: 'experiencia con Samplia' }
+        du && du.base
+          ? { v: pf(du.topPct), c: 'percibe una duración alta o muy alta antes de conocer el dato de 14 horas' }
+          : { v: '—', c: 'percibe una duración alta o muy alta antes de conocer el dato de 14 horas' }
       ];
       kpis.forEach((k, i) => {
         const v = document.getElementById('kpiVal' + i);
